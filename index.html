@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>건축가 참견시점 — 시민 건축 세미나 참가 신청</title>
-<meta name="description" content="시민 여러분과 함께하는 소규모 건축 세미나. 2027년 1월 18일, 베이스캠프 1458. 정원 20명 선착순.">
+<meta name="description" content="시민 여러분과 함께하는 소규모 건축 세미나 '건축가 참견시점' 참가 신청">
 <meta property="og:title" content="건축가 참견시점 — 시민 건축 세미나">
-<meta property="og:description" content="2027년 1월 18일(월) · 베이스캠프 1458 · 정원 20명 선착순">
+<meta property="og:description" content="시민 여러분과 함께하는 소규모 건축 세미나 · 선착순 신청">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
 :root{--coral:#f2615a;--mint:#25c29d;--ink:#22201f;--soft:#fff4f2;--line:#f1d6d2;--muted:#6b6461}
@@ -47,15 +47,30 @@ a{color:inherit}
 </style>
 <section class="info" aria-label="세미나 안내">
   <dl class="wrap">
-    <div><dt>일시</dt><dd>2027년 1월 18일 (월)<small>시간은 추후 안내드립니다</small></dd></div>
-    <div><dt>장소</dt><dd>베이스캠프 1458<small><a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%82%AC%ED%95%98%EA%B5%AC%20%EC%9E%A5%ED%8F%89%EB%A1%9C299%EB%B2%88%EA%B8%B8%2022" target="_blank" rel="noopener">부산 사하구 장평로299번길 22, 1층</a></small></dd></div>
-    <div><dt>참가비</dt><dd>5,000원<small>음료 제공</small></dd></div>
-    <div><dt>정원</dt><dd>20명<small>선착순, 정원이 차면 마감</small></dd></div>
+    <div><dt>일시</dt><dd><span id="dDate">불러오는 중…</span><small id="dTime"></small></dd></div>
+    <div><dt>장소</dt><dd><span id="dPlace">불러오는 중…</span><small><a id="dAddr" target="_blank" rel="noopener"></a></small></dd></div>
+    <div><dt>참가비</dt><dd><span id="dFee">불러오는 중…</span><small id="dFeeNote"></small></dd></div>
+    <div><dt>정원</dt><dd><span id="dCap">불러오는 중…</span><small>선착순, 정원이 차면 마감</small></dd></div>
     <div class="seats" id="seats">
       <div class="row"><span>현재 신청</span><strong id="seatText">확인 중…</strong></div>
       <div class="bar"><i id="seatBar"></i></div>
     </div>
   </dl>
+</section>
+
+<style>
+.spk{padding:34px 0 4px}
+.spk h2{font-size:24px;line-height:1.2;margin:0 0 14px}
+.spk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.spk li{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+.spk li span{display:block;font-size:14px;color:var(--muted)}
+.spk li b{display:block;font-size:22px;line-height:1.3;color:var(--coral)}
+</style>
+<section class="spk" id="spk" hidden>
+  <div class="wrap">
+    <h2>이날의 참견자</h2>
+    <ul id="spkList"></ul>
+  </div>
 </section>
 
 <style>
@@ -127,7 +142,7 @@ button:disabled{background:#c9bfbd;cursor:not-allowed}
 
   <div class="done" id="done" role="status">
     <h3>신청이 완료되었습니다</h3>
-    <p>1월 18일, 베이스캠프 1458에서 뵙겠습니다.<br>확정 안내는 남겨주신 연락처로 드릴게요.</p>
+    <p><span id="doneWhere">세미나에서</span> 뵙겠습니다.<br>확정 안내는 남겨주신 연락처로 드릴게요.</p>
   </div>
 </main>
 
@@ -149,17 +164,46 @@ const form = $('apply'), btn = $('submit'), msg = $('msg');
 $('interest').innerHTML = INTERESTS.map((t, i) =>
   '<label><input type="checkbox" id="int' + i + '" value="' + t + '"> ' + t + '</label>').join('');
 
-let full = false;
+let full = false, closed = false;
+function lock(t) { btn.disabled = true; btn.textContent = t; }
+function setText(id, t) { $(id).textContent = t || ''; }
+function showInfo(d) {
+  const i = d.info || {};
+  setText('dDate', i.date || '추후 안내');
+  setText('dTime', i.time ? '시간: ' + i.time : '');
+  setText('dPlace', i.place || '추후 안내');
+  const a = $('dAddr');
+  a.textContent = i.address || '';
+  if (i.address) a.href = 'https://map.naver.com/p/search/' + encodeURIComponent(i.address); else a.removeAttribute('href');
+  setText('dFee', i.fee || '추후 안내');
+  setText('dFeeNote', i.feeNote);
+  setText('dCap', d.cap + '명');
+  setText('doneWhere', [i.date, i.place].filter(Boolean).join(', ') + (i.place ? '에서' : ''));
+  const list = $('spkList'); list.textContent = '';
+  (d.speakers || []).forEach(p => {
+    const li = document.createElement('li');
+    const o = document.createElement('span'); o.textContent = p.org;
+    const n = document.createElement('b'); n.textContent = p.name;
+    li.append(o, n); list.append(li);
+  });
+  $('spk').hidden = !(d.speakers && d.speakers.length);
+  if (d.open === false) {
+    closed = true;
+    $('seatText').innerHTML = '<em>신청 기간이 아닙니다</em>';
+    lock('지금은 신청을 받지 않습니다');
+  }
+}
 function showSeats(count, cap) {
+  if (closed) return;
   const left = Math.max(0, cap - count);
   full = left === 0;
   $('seatText').innerHTML = full ? '<em>마감되었습니다</em>' : count + ' / ' + cap + '명 · <em>' + left + '자리 남음</em>';
   $('seatBar').style.width = Math.min(100, count / cap * 100) + '%';
-  if (full) { btn.disabled = true; btn.textContent = '신청이 마감되었습니다'; }
+  if (full) lock('신청이 마감되었습니다');
 }
 function loadSeats() {
-  fetch(API).then(r => r.json()).then(d => { if (d && d.ok) showSeats(d.count, d.cap); })
-    .catch(() => { $('seatText').textContent = '20명 정원'; });
+  fetch(API).then(r => r.json()).then(d => { if (d && d.ok) { showInfo(d); showSeats(d.count, d.cap); } })
+    .catch(() => { $('seatText').textContent = '정보를 불러오지 못했습니다. 새로고침해 주세요.'; });
 }
 loadSeats();
 
@@ -193,6 +237,7 @@ form.addEventListener('submit', e => {
         return;
       }
       if (d.error === 'full') { showSeats(d.count, d.cap); return err('아쉽지만 정원이 모두 찼습니다. 관심 가져주셔서 감사합니다.'); }
+      if (d.error === 'closed') { lock('지금은 신청을 받지 않습니다'); return err('지금은 신청을 받지 않고 있습니다.'); }
       btn.disabled = false; btn.textContent = '신청하기';
       if (d.error === 'dup') return err('이미 같은 연락처로 신청되어 있습니다.');
       err('필수 항목을 확인해 주세요.');
