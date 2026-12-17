@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>건축가 참견시점 — 시민 건축 세미나 참가 신청</title>
+<meta name="description" content="시민 여러분과 함께하는 소규모 건축 세미나. 2027년 1월 18일, 베이스캠프 1458. 정원 20명 선착순.">
+<meta property="og:title" content="건축가 참견시점 — 시민 건축 세미나">
+<meta property="og:description" content="2027년 1월 18일(월) · 베이스캠프 1458 · 정원 20명 선착순">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{--coral:#f2615a;--mint:#25c29d;--ink:#22201f;--soft:#fff4f2;--line:#f1d6d2;--muted:#6b6461}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:28px 18px 8px;text-align:center}
+.hero img{width:100%;max-width:680px;height:auto;display:block;margin:0 auto}
+.hero p{margin:6px auto 0;max-width:560px;font-size:17px;color:var(--muted)}
+.hero b{color:var(--ink)}
+</style>
+<header class="hero wrap">
+  <img src="logo.jpg" alt="건축가 참견시점" width="1200" height="740">
+  <p><b>시민 여러분과 함께하는 소규모 건축 세미나</b><br>우리 집, 우리 동네 건축에 대해 궁금했던 것들을 편하게 이야기 나눠요.</p>
+</header>
+
+<style>
+.info{background:var(--coral);color:#fff;margin-top:24px}
+.info .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;padding:26px 18px}
+.info dt{font-size:13px;opacity:.85}
+.info dd{margin:2px 0 0;font-size:19px;font-weight:700;line-height:1.35}
+.info dd small{display:block;font-size:14px;font-weight:500;opacity:.9}
+.info a{text-decoration:underline;text-underline-offset:3px}
+.seats{grid-column:1/-1;background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px}
+.seats .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.seats strong{font-size:20px}
+.seats strong em{font-style:normal;color:var(--coral)}
+.bar{height:10px;background:#f3e6e4;border-radius:99px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:99px;transition:width .6s}
+@media(max-width:520px){.info .wrap{grid-template-columns:1fr}}
+</style>
+<section class="info" aria-label="세미나 안내">
+  <dl class="wrap">
+    <div><dt>일시</dt><dd>2027년 1월 18일 (월)<small>시간은 추후 안내드립니다</small></dd></div>
+    <div><dt>장소</dt><dd>베이스캠프 1458<small><a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%82%AC%ED%95%98%EA%B5%AC%20%EC%9E%A5%ED%8F%89%EB%A1%9C299%EB%B2%88%EA%B8%B8%2022" target="_blank" rel="noopener">부산 사하구 장평로299번길 22, 1층</a></small></dd></div>
+    <div><dt>참가비</dt><dd>5,000원<small>음료 제공</small></dd></div>
+    <div><dt>정원</dt><dd>20명<small>선착순, 정원이 차면 마감</small></dd></div>
+    <div class="seats" id="seats">
+      <div class="row"><span>현재 신청</span><strong id="seatText">확인 중…</strong></div>
+      <div class="bar"><i id="seatBar"></i></div>
+    </div>
+  </dl>
+</section>
+
+<style>
+.form{padding:36px 18px 20px}
+.form h2{font-size:28px;line-height:1.2;margin:0 0 6px}
+.form .lead{margin:0 0 24px;color:var(--muted)}
+.f{margin:0 0 20px}
+.f label,.f legend{display:block;font-weight:700;margin-bottom:6px;padding:0}
+.f .req{color:var(--coral);margin-left:3px}
+.f .hint{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+fieldset{border:0;margin:0;padding:0}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(37,194,157,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{font-weight:500;margin:0;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:99px;padding:9px 14px;cursor:pointer;min-height:44px}
+.chips input{accent-color:var(--mint);width:18px;height:18px;margin:0}
+.chips label:has(input:checked){border-color:var(--mint);background:#e9f9f4}
+.consent{background:var(--soft);border-radius:14px;padding:16px}
+.consent ul{margin:8px 0 12px;padding-left:18px;font-size:14px;color:var(--muted)}
+.consent .agree{display:flex;gap:10px;align-items:center;font-weight:700;cursor:pointer;min-height:44px}
+.consent .agree input{width:20px;height:20px;accent-color:var(--coral);margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{width:100%;font:inherit;font-size:18px;font-weight:700;color:#fff;background:var(--coral);border:0;border-radius:14px;padding:16px;cursor:pointer;min-height:56px}
+button:hover{background:#e14f48}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+button:disabled{background:#c9bfbd;cursor:not-allowed}
+.msg{margin:14px 0 0;padding:12px 14px;border-radius:12px;display:none}
+.msg.err{display:block;background:#fff0ef;color:#b3261e}
+.done{display:none;text-align:center;padding:40px 18px;border:2px solid var(--mint);border-radius:18px;margin:10px 0 30px}
+.done h3{font-size:26px;margin:0 0 8px;color:var(--mint)}
+.done p{margin:0;color:var(--muted)}
+</style>
+<main class="form wrap">
+  <h2>참가 신청</h2>
+  <p class="lead">신청해 주신 분께는 남겨주신 연락처로 확정 안내를 드립니다.</p>
+
+  <form id="apply" novalidate>
+    <div class="f"><label for="name">이름<span class="req">*</span></label>
+      <input type="text" id="name" name="name" autocomplete="name" required maxlength="40"></div>
+    <div class="f"><label for="phone">연락처<span class="req">*</span><span class="hint">휴대폰 번호</span></label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required maxlength="20"></div>
+    <div class="f"><label for="email">이메일<span class="req">*</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" required maxlength="80"></div>
+    <div class="f"><label for="area">거주 지역<span class="hint">예: 사하구 하단동</span></label>
+      <input type="text" id="area" name="area" maxlength="60"></div>
+    <fieldset class="f"><legend>관심 분야<span class="hint">여러 개 선택 가능</span></legend>
+      <div class="chips" id="interest"></div></fieldset>
+    <div class="f"><label for="motive">참여 동기</label>
+      <textarea id="motive" name="motive" maxlength="800"></textarea></div>
+    <div class="f"><label for="question">세미나에서 궁금한 점<span class="hint">미리 알려주시면 준비해 갈게요</span></label>
+      <textarea id="question" name="question" maxlength="800"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="website">웹사이트</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+    <div class="f consent">
+      <strong>개인정보 수집·이용 안내</strong>
+      <ul>
+        <li>수집 항목: 이름, 연락처, 이메일, 거주 지역, 관심 분야, 참여 동기, 궁금한 점</li>
+        <li>이용 목적: 세미나 신청 확인 및 참가 안내</li>
+        <li>보유 기간: 세미나 종료 후 1개월 이내 파기</li>
+        <li>동의를 거부하실 수 있으나, 이 경우 신청이 어렵습니다.</li>
+      </ul>
+      <label class="agree"><input type="checkbox" id="agree" name="agree" required> 위 내용에 동의합니다<span class="req">*</span></label>
+    </div>
+
+    <button type="submit" id="submit">신청하기</button>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <h3>신청이 완료되었습니다</h3>
+    <p>1월 18일, 베이스캠프 1458에서 뵙겠습니다.<br>확정 안내는 남겨주신 연락처로 드릴게요.</p>
+  </div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:22px 18px 34px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--ink);font-weight:600}
+</style>
+<footer class="wrap">
+  주최 1458 건축사사무소 · <a href="https://1458.co.kr" target="_blank" rel="noopener">1458.co.kr</a> · <a href="https://instagram.com/al.1458" target="_blank" rel="noopener">@al.1458</a>
+</footer>
+
+<script>
+{
+const API = 'https://script.google.com/macros/s/AKfycbwmyF6bjxErHWh_37T5zhCkbNqJH8naw5-vlDCkprU8Zduq1GBx26HwikCz2pxP3aBn0g/exec';
+const INTERESTS = ['신축 (단독주택)', '리모델링·대수선', '상가·근린생활시설', '다세대·공동주택', '건축 인허가·법규', '동네·도시 공간', '기타'];
+const $ = id => document.getElementById(id);
+const form = $('apply'), btn = $('submit'), msg = $('msg');
+
+$('interest').innerHTML = INTERESTS.map((t, i) =>
+  '<label><input type="checkbox" id="int' + i + '" value="' + t + '"> ' + t + '</label>').join('');
+
+let full = false;
+function showSeats(count, cap) {
+  const left = Math.max(0, cap - count);
+  full = left === 0;
+  $('seatText').innerHTML = full ? '<em>마감되었습니다</em>' : count + ' / ' + cap + '명 · <em>' + left + '자리 남음</em>';
+  $('seatBar').style.width = Math.min(100, count / cap * 100) + '%';
+  if (full) { btn.disabled = true; btn.textContent = '신청이 마감되었습니다'; }
+}
+function loadSeats() {
+  fetch(API).then(r => r.json()).then(d => { if (d && d.ok) showSeats(d.count, d.cap); })
+    .catch(() => { $('seatText').textContent = '20명 정원'; });
+}
+loadSeats();
+
+function err(t) { msg.textContent = t; msg.className = 'msg err'; }
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  msg.className = 'msg';
+  const name = $('name').value.trim(), phone = $('phone').value.trim(), email = $('email').value.trim();
+  if (!name) return err('이름을 입력해 주세요.'), $('name').focus();
+  if (phone.replace(/\D/g, '').length < 9) return err('연락처를 정확히 입력해 주세요.'), $('phone').focus();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err('이메일 주소를 확인해 주세요.'), $('email').focus();
+  if (!$('agree').checked) return err('개인정보 수집·이용에 동의해 주세요.');
+  const data = {
+    name, phone, email,
+    area: $('area').value.trim(),
+    interest: [...document.querySelectorAll('#interest input:checked')].map(c => c.value).join(', '),
+    motive: $('motive').value.trim(),
+    question: $('question').value.trim(),
+    agree: true,
+    website: $('website').value
+  };
+  btn.disabled = true; btn.textContent = '신청 중…';
+  fetch(API, { method: 'POST', body: JSON.stringify(data) })
+    .then(r => r.json())
+    .then(d => {
+      if (d.ok) {
+        form.style.display = 'none'; $('done').style.display = 'block';
+        if (d.count) showSeats(d.count, d.cap);
+        $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (d.error === 'full') { showSeats(d.count, d.cap); return err('아쉽지만 정원이 모두 찼습니다. 관심 가져주셔서 감사합니다.'); }
+      btn.disabled = false; btn.textContent = '신청하기';
+      if (d.error === 'dup') return err('이미 같은 연락처로 신청되어 있습니다.');
+      err('필수 항목을 확인해 주세요.');
+    })
+    .catch(() => { btn.disabled = false; btn.textContent = '신청하기'; err('전송 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.'); });
+});
+}
+</script>
+</body>
+</html>
